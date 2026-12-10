@@ -73,7 +73,10 @@ class LiveCanIntegrationTests(unittest.TestCase):
         configure_calibration(self.client)
         value = -470
         self.publish_condition(self.topics.orp_input, value)
-        expected = expected_orp(value, transfer=SensorTransfer(1, 800))
+        expected = expected_orp(
+            value,
+            transfer=SensorTransfer(-10000 / 15100, round(2500 * 10000 / 15100)),
+        )
         deadline = time.monotonic() + 2.0
         actual = 0
         while actual == 0 and time.monotonic() < deadline:

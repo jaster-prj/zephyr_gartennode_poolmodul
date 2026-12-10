@@ -1,5 +1,8 @@
 # Native-sim pool test development
 
+The current QEMU and native-sim data paths, interfaces, and sensor ranges are
+shown in [the Poolmodule test setup diagram](poolmodule-qemu-test-environment.svg).
+
 ## Build prerequisites
 
 Use the persistent `ghcr.io/jaster-prj/devcontainer-zephyr:latest` development container. Its `/workspace` contains the Zephyr workspace; do not mount a second workspace over it. The pool application is mounted at `/workspace/application`.
@@ -97,15 +100,17 @@ The native-sim overlay selects ADC channels 0 and 1 for pH and ORP and configure
 
 ## Test sensor transfer models
 
-The native-sim-only model maps pH to `offset + pH * gain` mV and ORP to `offset - ORP_mV * gain_milli / 1000` mV to match the inverting ORP front-end. Defaults are pH 150 mV/pH with 600 mV offset and ORP unity gain with a 1320 mV zero point. Override with `CONFIG_APP_NATIVE_SIM_PH_GAIN_MV_PER_PH`, `CONFIG_APP_NATIVE_SIM_PH_OFFSET_MV`, `CONFIG_APP_NATIVE_SIM_ORP_GAIN_PER_MV`, and `CONFIG_APP_NATIVE_SIM_ORP_OFFSET_MV`. These are configurable test defaults, not validated hardware-front-end specifications. Inputs outside the model's domain or outputs outside the ADC reference are rejected. The model tests cover range boundaries, voltage mapping, invalid/unrepresentable inputs, and ADC quantization through the actual emulator read path.
+The native-sim ADC emulator accepts millivolts at its input. Pool pH environment values are converted by the shared Python node-behavior model in `testbed/node_behavior.py`: a fixed nominal PH-4502C sensor transfer is passed through the circuit supply and PH1/PH2 offset/gain resistor model, then through a fixed 5.1 kΩ / 10 kΩ ADC divider. The ADC-side voltage is sent to the simulator as integer millivolts on `input/sensor_voltage/ph`. Circuit supply is a model input; PH1 and PH2 are the only adjustable pH resistors. Firmware calibration points and values remain exclusively in CO_OD and do not alter the sensor model. The modeled board output is published at `state/sensor-voltage/ph`.
+
+The pH node-behavior model includes PH1 as an offset divider against a fixed 5.1 kΩ leg and PH2 as gain scaling inversely against its 10 kΩ nominal; defaults are PH1 = 5.1 kΩ and PH2 = 10 kΩ. The board output then passes through its fixed 5.1 kΩ upper / 10 kΩ lower ADC divider, as does the analogous ORP path. Firmware calibration is performed separately through CO_OD. The same behavior supplies QEMU ADC millivolts and native-sim ADC-emulator millivolts. These are behavioral approximations, not component-level op-amp simulations.
 
 Re-run them with the ADC emulator command above; successful output includes `ADC emulator runtime updates passed for pH and ORP`.
 
-The simulator listens on `CONFIG_APP_NATIVE_SIM_IPC_PORT` (default UDP 46003) and polls it from the normal firmware loop. Input topics ending in `/input/ph` carry decimal pH text; topics ending in `/input/orp` carry signed integer millivolts. The receiver validates frame version/length, rejects malformed or unrepresentable input, and does not change the previous ADC condition on rejection. The ADC test runner sends valid updates followed by out-of-range and wrong-version frames and checks the resulting quantized ADC readings.
+The simulator listens on `CONFIG_APP_NATIVE_SIM_IPC_PORT` (default UDP 46003) and polls it from the normal firmware loop. The companion forwards modeled pH and ORP ADC-side voltages on `/input/sensor_voltage/ph` and `/input/sensor_voltage/orp` as integer millivolts. Water temperature remains the environmental temperature input; the retained node configuration carries the water-sensor DS18B20 ROM ID and the ORP divider values.
 
 ## MQTT companion behavior and topic configuration
 
-The transport-only companion is in `testbed/companion`. Set `GARDEN_ID` and `MODULE_ID` to construct topics under `garden/{garden_id}/modules/{module_id}`. Input topics are `input/ph` and `input/orp`; measurement state topics are `state/measurement/ph` and `state/measurement/orp`; actor state events use `state/actor/{actor}`. The companion subscribes to both input topics at QoS 1 and forwards the MQTT payload bytes unchanged in the version-1 `GNS1` local UDP frame. It does not parse units or sensor values. The simulator interprets those inputs and owns transfer modeling and CANopen calibration.
+The companion is in `testbed/companion`. Set `GARDEN_ID` and `MODULE_ID` to construct topics under `garden/{garden_id}/modules/{module_id}`. It subscribes to pool environment inputs and `input/node_configuration` at QoS 1. For pH and ORP, it applies the physical sensor/electrical model, publishes circuit output voltage, and sends ADC-side voltage to native-sim over the version-1 `GNS1` local UDP frame. pH calibration is not part of this model; configure it through CANopen/CO_OD. Water temperature is forwarded as the environmental temperature, while the water-sensor ROM ID is taken from retained node configuration. Firmware measurements are published at `state/measurement/ph` and `state/measurement/orp`; actor events use `state/actor/{actor}`.
 
 Configure the broker and sockets with `MQTT_HOST` (default `mosquitto`), `MQTT_PORT` (1883), `MQTT_CLIENT_ID`, `SIMULATOR_HOST` (127.0.0.1), `SIMULATOR_IPC_PORT` (46003), and `COMPANION_IPC_PORT` (46004). `paho-mqtt` reconnects automatically; a clean session re-subscribes after reconnect, so the broker replays retained sensor inputs. Firmware measurements are published at QoS 1 without retain. Actor events are retained as last-known physical output state; they are not proof of current connectivity. The firmware retries its initial pump state until a valid input establishes the module topic root.
 
@@ -123,7 +128,7 @@ RUN_MQTT_INTEGRATION=1 MQTT_HOST=127.0.0.1 MQTT_PORT=1883 \
   -s application/testbed/companion -p test_mqtt_broker.py -v
 ```
 
-This test publishes a retained pH input before the companion subscribes, verifies broker replay and replay after reconnect, and confirms malformed ORP bytes are forwarded unchanged.
+This test publishes retained environment inputs before the companion subscribes and verifies broker replay after reconnect.
 
 ## Expected CANopen measurements
 

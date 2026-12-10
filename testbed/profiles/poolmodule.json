@@ -1,0 +1,29 @@
+{
+  "name": "poolmodule",
+  "node_id": 9,
+  "node_configuration": {
+    "sensor_voltage_topic": "state/sensor-voltage/ph",
+    "water_sensor_rom_id": "2801000000000029",
+    "circuit_supply_voltage_v": 5.0,
+    "ph_r1h_ohms": 9200,
+    "gain_resistor_ph2_ohms": 10000,
+    "orp_divider_top_resistor_ohms": 5100,
+    "orp_divider_bottom_resistor_ohms": 10000
+  },
+  "peristaltic_pumps": [
+    {
+      "actor_id": "peristaltic1",
+      "gpio": "PB0",
+      "od_subindex": 1
+    },
+    {
+      "actor_id": "peristaltic2",
+      "gpio": "PB1",
+      "od_subindex": 2
+    }
+  ],
+  "gpio_output_snapshots": {
+    "native_sim_topic": "state/gpio/peristaltic",
+    "payload": ["peristaltic1", "peristaltic2"]
+  }
+}

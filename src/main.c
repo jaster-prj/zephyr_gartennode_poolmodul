@@ -45,6 +45,7 @@ static int64_t native_sim_monotonic_ms(void)
 #include "native_sim_sensor.h"
 #endif
 #include "waterpump.h"
+#include "peristaltic_pump.h"
 #include "led.h"
 
 #define LOG_LEVEL CONFIG_CANOPEN_LOG_LEVEL
@@ -55,6 +56,7 @@ static CO_SDO_abortCode_t odf_2102(CO_ODF_arg_t *odf_arg);
 static CO_SDO_abortCode_t odf_2103(CO_ODF_arg_t *odf_arg);
 static CO_SDO_abortCode_t odf_2108(CO_ODF_arg_t *odf_arg);
 static CO_SDO_abortCode_t odf_2112(CO_ODF_arg_t *odf_arg);
+static CO_SDO_abortCode_t odf_2118(CO_ODF_arg_t *odf_arg);
 
 #define STORAGE_PARTITION	storage_partition
 #define STORAGE_PARTITION_ID	PARTITION_ID(STORAGE_PARTITION)
@@ -102,6 +104,9 @@ static void initialize()
 	}
 	if (waterpump_init() != 0) {
 		LOG_ERR("Waterpump initialization failed");
+	}
+	if (peristaltic_pumps_init() != 0) {
+		LOG_ERR("Peristaltic pump initialization failed");
 	}
 	// if (watchdog_init() != 0) {
 	// 	LOG_ERR("Watchdog initialization failed");
@@ -229,6 +234,19 @@ static CO_SDO_abortCode_t odf_2112(CO_ODF_arg_t *odf_arg)
 	return CO_SDO_AB_GENERAL;
 }
 
+static CO_SDO_abortCode_t odf_2118(CO_ODF_arg_t *odf_arg)
+{
+	if (odf_arg->reading) {
+		return CO_SDO_AB_NONE;
+	}
+	if (odf_arg->data == NULL || odf_arg->dataLength != 1U ||
+	    *odf_arg->data > 1U || odf_arg->subIndex < 1U || odf_arg->subIndex > 2U) {
+		return CO_SDO_AB_GENERAL;
+	}
+	int err = peristaltic_pump_set(odf_arg->subIndex, *odf_arg->data != 0U);
+	return err == 0 ? CO_SDO_AB_NONE : CO_SDO_AB_GENERAL;
+}
+
 /**
  * @brief Main application entry point.
  *
@@ -325,6 +343,8 @@ int main(void)
 				odf_2108, NULL, 0U, 0U);
 		CO_OD_configure(CO->SDO[0], OD_2112_ORPSamples,
 				odf_2112, NULL, 0U, 0U);
+		CO_OD_configure(CO->SDO[0], OD_2118_peristalticPumpEnable,
+				odf_2118, NULL, 0U, 0U);
 
 		if (IS_ENABLED(CONFIG_CANOPENNODE_PROGRAM_DOWNLOAD)) {
 			canopen_program_download_attach(CO->NMT, CO->SDO[0],
@@ -387,6 +407,7 @@ int main(void)
 			if (timeout > 0) {
 				sensor_process();
 				waterpump_process();
+				peristaltic_pumps_process();
 #ifdef CONFIG_CANOPENNODE_STORAGE
 				ret = memcmp(&eeprom_old, &CO_OD_EEPROM, sizeof(CO_OD_EEPROM));
 				if (ret != 0) {

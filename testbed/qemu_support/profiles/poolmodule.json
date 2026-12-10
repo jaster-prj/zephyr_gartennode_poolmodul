@@ -1,0 +1,47 @@
+{
+  "name": "poolmodule",
+  "node_id": 9,
+  "mqtt_inputs": ["ph", "orp", "temperature", "node_configuration"],
+  "adc": {
+    "ph": {
+      "controller": "adc1",
+      "channel": 7,
+      "min": 0,
+      "max": 14,
+      "offset_mv": 600,
+      "gain_mv_per_unit": 150
+    },
+    "orp": {
+      "controller": "adc1",
+      "channel": 8,
+      "min": -2000,
+      "max": 2000,
+      "offset_mv": 1650,
+      "gain_milli": 1000
+    }
+  },
+  "onewire": {
+    "port": "PA6",
+    "sensors": [
+      {
+        "topic_id": "water-sensor",
+        "rom_id_config": "water_sensor_rom_id",
+        "rom": "2801000000000029",
+        "index": 0,
+        "min_c": -55,
+        "max_c": 125
+      }
+    ]
+  },
+  "gpio_outputs": {
+    "PA0": "sensor_enable",
+    "PA1": "waterpump",
+    "PB0": "peristaltic1",
+    "PB1": "peristaltic2"
+  },
+  "actor_types": {
+    "waterpump": "pump",
+    "peristaltic1": "pump",
+    "peristaltic2": "pump"
+  }
+}

@@ -80,6 +80,23 @@ def check(binary):
             assert response[0] == (0x4F if value is None else 0x60), response.hex()
             return response[4] if value is None else None
 
+        def pump_sdo(subindex, value):
+            request = struct.pack(
+                "<BHB4s", 0x2F, 0x2118, subindex,
+                bytes([value, 0, 0, 0]),
+            )
+            response = wait_for(
+                lambda event: event[0] == "can" and event[1] == 0x580 + NODE
+                and event[2][1:4] == request[1:4],
+                lambda: send(0x600 + NODE, request),
+            )[2]
+            assert response[0] == 0x60, response.hex()
+
+        def gpio_snapshot(expected, since=0):
+            event = ("state", BASE + "/state/gpio/peristaltic", bytes(expected))
+            if event not in actors[since:]:
+                wait_for(lambda received: received == event)
+
         def actor(value, since=0):
             expected = ("state", BASE + "/state/actor/waterpump", value)
             if expected not in actors[since:]:
@@ -110,6 +127,16 @@ def check(binary):
             actor(b"OFF", start)
             assert sdo() == 0
             print("PASS: SDO pump control produces ON/OFF actor feedback", flush=True)
+
+            start = len(actors)
+            pump_sdo(1, 1)
+            gpio_snapshot((1, 0), start)
+            start = len(actors)
+            pump_sdo(2, 1)
+            gpio_snapshot((1, 1), start)
+            pump_sdo(1, 0)
+            gpio_snapshot((0, 1), start)
+            print("PASS: peristaltic GPIO snapshots follow SDO output changes", flush=True)
         except Exception:
             log.seek(0)
             sys.stderr.write(log.read().decode(errors="replace"))

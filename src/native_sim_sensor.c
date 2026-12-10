@@ -30,6 +30,8 @@
 #define NATIVE_SIM_IPC_MAX_PACKET_SIZE 512
 #define NATIVE_SIM_IPC_HEADER_SIZE 8
 #define NATIVE_SIM_IPC_TOPIC_SUFFIX_PH "/input/ph"
+#define NATIVE_SIM_IPC_TOPIC_SUFFIX_PH_SENSOR_VOLTAGE "/input/sensor_voltage/ph"
+#define NATIVE_SIM_IPC_TOPIC_SUFFIX_ORP_SENSOR_VOLTAGE "/input/sensor_voltage/orp"
 #define NATIVE_SIM_IPC_TOPIC_SUFFIX_ORP "/input/orp"
 #define NATIVE_SIM_IPC_TOPIC_SUFFIX_TEMPERATURE "/environment/temperature"
 #define NATIVE_SIM_IPC_TOPIC_SUFFIX_TEMPERATURE_ROM "/input/temperature_rom_id"
@@ -132,6 +134,27 @@ static bool parse_ph_payload(const char *payload, double *ph)
 	return true;
 }
 
+static bool parse_adc_voltage_payload(const char *payload, uint32_t *voltage_mv)
+{
+	char *end;
+	unsigned long value;
+
+	if (payload == NULL || voltage_mv == NULL || *payload == '\0') {
+		return false;
+	}
+	for (const char *cur = payload; *cur != '\0'; cur++) {
+		if (*cur < '0' || *cur > '9') {
+			return false;
+		}
+	}
+	value = strtoul(payload, &end, 10);
+	if (end == payload || *end != '\0' || value > NATIVE_SIM_ADC_VREF_MV) {
+		return false;
+	}
+	*voltage_mv = (uint32_t)value;
+	return true;
+}
+
 static bool parse_orp_payload(const char *payload, int32_t *orp_mv)
 {
 	bool negative = false;
@@ -217,7 +240,24 @@ static void process_ipc_packet(uint8_t *packet, size_t packet_len)
 	}
 	payload[payload_len] = '\0';
 
-	if (topic_ends_with(topic, topic_len, NATIVE_SIM_IPC_TOPIC_SUFFIX_PH)) {
+	if (topic_ends_with(topic, topic_len, NATIVE_SIM_IPC_TOPIC_SUFFIX_PH_SENSOR_VOLTAGE)) {
+		uint32_t voltage_mv;
+
+		if (parse_adc_voltage_payload(payload, &voltage_mv) &&
+		    adc_emul_const_value_set(ph_adc.dev, ph_adc.channel_id, voltage_mv) == 0) {
+			remember_topic_root(topic, topic_len,
+				strlen(NATIVE_SIM_IPC_TOPIC_SUFFIX_PH_SENSOR_VOLTAGE));
+		}
+	} else if (topic_ends_with(topic, topic_len,
+				   NATIVE_SIM_IPC_TOPIC_SUFFIX_ORP_SENSOR_VOLTAGE)) {
+		uint32_t voltage_mv;
+
+		if (parse_adc_voltage_payload(payload, &voltage_mv) &&
+		    adc_emul_const_value_set(orp_adc.dev, orp_adc.channel_id, voltage_mv) == 0) {
+			remember_topic_root(topic, topic_len,
+				strlen(NATIVE_SIM_IPC_TOPIC_SUFFIX_ORP_SENSOR_VOLTAGE));
+		}
+	} else if (topic_ends_with(topic, topic_len, NATIVE_SIM_IPC_TOPIC_SUFFIX_PH)) {
 		double ph;
 
 		if (parse_ph_payload(payload, &ph) && native_sim_sensor_set_ph(ph) == 0) {

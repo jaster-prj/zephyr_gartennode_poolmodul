@@ -4,5 +4,8 @@ WORKDIR /app
 COPY testbed/companion/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY testbed/companion/ ./
+COPY testbed/node_behavior.py ./node_behavior.py
+COPY testbed/profiles/poolmodule.json ./profiles/poolmodule.json
+COPY testbed/pool_model/ ./pool_model/
 
 CMD ["python", "companion.py"]
