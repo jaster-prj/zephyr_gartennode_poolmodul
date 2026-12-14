@@ -13,12 +13,12 @@
   "peristaltic_pumps": [
     {
       "actor_id": "peristaltic1",
-      "gpio": "PB0",
+      "gpio": "PA6",
       "od_subindex": 1
     },
     {
       "actor_id": "peristaltic2",
-      "gpio": "PB1",
+      "gpio": "PA7",
       "od_subindex": 2
     }
   ],

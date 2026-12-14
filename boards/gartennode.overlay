@@ -22,19 +22,18 @@
 
 	peristaltic1_sw: peristaltic1_sw {
 		compatible = "power-switch";
-		/* using built-in LED pin for demonstration */
-		gpios = <&gpiob 0 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+		gpios = <&gpioa 6 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
 		status = "okay";
 	};
 	peristaltic2_sw: peristaltic2_sw {
 		compatible = "power-switch";
-		gpios = <&gpiob 1 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
+		gpios = <&gpioa 7 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
 		status = "okay";
 	};
 
 	w1_0: w1-zephyr-gpio-0 {
 		compatible = "zephyr,w1-gpio";
-		gpios = <&gpioa 6 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN|GPIO_PULL_UP)>;
+		gpios = <&gpioa 5 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN|GPIO_PULL_UP)>;
 		status = "okay";
 
 		temp_0: ds18b200 {

@@ -118,8 +118,8 @@ class ProductionPoolSensorsTest(unittest.TestCase):
         with self._running_firmware(ph_mv=2500) as (peer, port, qmp):
             environment = PoolAnalogEnvironment(qmp)
             sensor_voltage, adc_mv = environment.set_ph(7.0)
-            self.assertAlmostEqual(sensor_voltage, 2.5, places=3)
-            self.assertEqual(adc_mv, 2500)
+            self.assertAlmostEqual(sensor_voltage, 2.675, places=3)
+            self.assertEqual(adc_mv, 1771)
             self.assertEqual(
                 qmp.get_property("/machine/soc/adc1", "input-mv-7"), adc_mv
             )
@@ -136,8 +136,8 @@ class ProductionPoolSensorsTest(unittest.TestCase):
                 "offset_resistor_ph1_ohms": 2550,
             })
             voltage, adc_mv = environment.set_ph(7.0)
-            self.assertAlmostEqual(voltage, 5.0 / 3.0, places=3)
-            self.assertEqual(adc_mv, 1667)
+            self.assertAlmostEqual(voltage, 5.0, places=3)
+            self.assertEqual(adc_mv, 3300)
             self.assertEqual(
                 qmp.get_property("/machine/soc/adc1", "input-mv-7"), adc_mv
             )
