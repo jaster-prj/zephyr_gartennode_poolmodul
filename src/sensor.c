@@ -94,7 +94,7 @@ int sensor_enable(bool value)
 		sensor_tid = k_thread_create(&sensor_thread, sensor_stack_area,
 							 K_THREAD_STACK_SIZEOF(sensor_stack_area),
 							 sensor_func, NULL, NULL, NULL,
-							 K_PRIO_PREEMPT(-1), 0, K_NO_WAIT);
+							 K_PRIO_PREEMPT(1), 0, K_NO_WAIT);
 		if (sensor_tid == NULL) {
 			atomic_set(&sensor_thread_running, 0);
 			atomic_set(&sensor_loop, 0);

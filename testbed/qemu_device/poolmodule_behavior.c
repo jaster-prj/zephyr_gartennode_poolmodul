@@ -257,7 +257,7 @@ static void pool_get_peristaltic1_running(Object *obj, Visitor *v,
                                           const char *name, void *opaque,
                                           Error **errp)
 {
-    Object *gpio = object_resolve_path("/machine/soc/gpiob", NULL);
+    Object *gpio = object_resolve_path("/machine/soc/gpioa", NULL);
     uint32_t mode, output;
     bool running;
 
@@ -267,7 +267,7 @@ static void pool_get_peristaltic1_running(Object *obj, Visitor *v,
     }
     mode = object_property_get_uint(gpio, "mode-state", errp);
     output = object_property_get_uint(gpio, "output-state", errp);
-    running = ((mode >> 0) & 3) == 1 && (output & BIT(0));
+    running = ((mode >> 12) & 3) == 1 && (output & BIT(6));
     visit_type_bool(v, name, &running, errp);
 }
 
@@ -275,7 +275,7 @@ static void pool_get_peristaltic2_running(Object *obj, Visitor *v,
                                           const char *name, void *opaque,
                                           Error **errp)
 {
-    Object *gpio = object_resolve_path("/machine/soc/gpiob", NULL);
+    Object *gpio = object_resolve_path("/machine/soc/gpioa", NULL);
     uint32_t mode, output;
     bool running;
 
@@ -285,7 +285,7 @@ static void pool_get_peristaltic2_running(Object *obj, Visitor *v,
     }
     mode = object_property_get_uint(gpio, "mode-state", errp);
     output = object_property_get_uint(gpio, "output-state", errp);
-    running = ((mode >> 2) & 3) == 1 && (output & BIT(1));
+    running = ((mode >> 14) & 3) == 1 && (output & BIT(7));
     visit_type_bool(v, name, &running, errp);
 }
 

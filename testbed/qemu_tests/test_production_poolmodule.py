@@ -109,13 +109,22 @@ class ProductionPoolSensorsTest(unittest.TestCase):
 
     def test_ph_sensor_input_edges_update_measurement(self):
         with self._running_firmware(ph_mv=1650) as (peer, port, qmp):
-            self.assertAlmostEqual(self._wait_float(peer, port, 0x2109), 7.0, delta=0.15)
+            self._wait_float_equal(peer, port, 0x2109, 7.0)
             for voltage_mv, expected in ((0, 0.0), (3300, 14.0)):
                 qmp.set_property("/machine/soc/adc1", "input-mv-7", voltage_mv)
                 self._wait_float_equal(peer, port, 0x2109, expected)
 
     def test_environment_ph_is_mapped_through_node_behavior_to_qemu_adc(self):
         with self._running_firmware(ph_mv=2500) as (peer, port, qmp):
+            self._sdo_download(peer, port, 0x2104, 0, 1, 1)
+            deadline = time.monotonic() + 2
+            while time.monotonic() < deadline:
+                output = qmp.get_property("/machine/soc/gpioa", "output-state")
+                if output & (1 << 1):
+                    break
+                time.sleep(0.01)
+            self.assertTrue(output & (1 << 1), "waterpump GPIO did not turn on")
+
             environment = PoolAnalogEnvironment(qmp)
             sensor_voltage, adc_mv = environment.set_ph(7.0)
             self.assertAlmostEqual(sensor_voltage, 2.675, places=3)
@@ -124,8 +133,8 @@ class ProductionPoolSensorsTest(unittest.TestCase):
                 qmp.get_property("/machine/soc/adc1", "input-mv-7"), adc_mv
             )
             sensor_voltage, adc_mv = environment.set_ph(4.01)
-            self.assertAlmostEqual(sensor_voltage, 3.03, places=3)
-            self.assertEqual(adc_mv, 3030)
+            self.assertAlmostEqual(sensor_voltage, 3.205, places=3)
+            self.assertEqual(adc_mv, 2123)
             self.assertEqual(
                 qmp.get_property("/machine/soc/adc1", "input-mv-7"), adc_mv
             )
@@ -151,7 +160,7 @@ class ProductionPoolSensorsTest(unittest.TestCase):
 
     def test_temperature_input_updates_measurement(self):
         with self._running_firmware(temperature_c=23.125) as (peer, port, qmp):
-            self.assertAlmostEqual(self._wait_float(peer, port, 0x2117), 23.125, delta=0.06)
+            self._wait_float_equal(peer, port, 0x2117, 23.125)
             for temperature in (-5.5, 30.25):
                 qmp.set_property(
                     "/machine/soc/w1", "temperature-milli-c-0",

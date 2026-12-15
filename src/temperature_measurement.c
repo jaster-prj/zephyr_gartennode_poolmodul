@@ -5,6 +5,7 @@
 #include <zephyr/sys/util.h>
 #include <zephyr/drivers/sensor.h>
 #include <zephyr/drivers/sensor/w1_sensor.h>
+#include <zephyr/drivers/w1.h>
 #include "canopennode.h"
 
 LOG_MODULE_REGISTER(temperature_measurement, CONFIG_CANOPEN_LOG_LEVEL);
@@ -116,7 +117,20 @@ int temperature_measurement_init(void)
 
     for (int attempt = 0; attempt < 3; attempt++) {
         struct temperature_discovery discovery = {0};
-        int num_devices = w1_search_rom(w1_dev, w1_search_callback, &discovery);
+        int num_devices;
+
+        if (w1_get_slave_count(w1_dev) == 1U) {
+            struct w1_rom rom;
+
+            num_devices = w1_read_rom(w1_dev, &rom) == 0 ? 1 : 0;
+            if (num_devices == 1) {
+                discovery.rom_id = w1_rom_to_uint64(&rom);
+                LOG_INF("Found single-drop DS18B20: 0x%016llx",
+                        (unsigned long long)discovery.rom_id);
+            }
+        } else {
+            num_devices = w1_search_rom(w1_dev, w1_search_callback, &discovery);
+        }
 
         LOG_INF("DS18B20 discovery attempt %d found %d 1-Wire devices",
                 attempt + 1, num_devices);
