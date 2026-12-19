@@ -13,10 +13,17 @@ config CANOPEN_NODE_ID
 
 config CANOPEN_LOG_LEVEL
 	int "CANopen application log level"
-	default 4
+	default 3
 	range 0 4
 	help
 	  Log level used by application modules that handle CANopen data.
+
+config APP_ENABLE_PH_ORP_MEASUREMENTS
+	bool "Enable pH and ORP measurements"
+	default y
+	help
+	  Enable periodic pH and ORP measurements. Disable for temperature-only
+	  hardware diagnostics to avoid continuous ADC sampling and log output.
 
 config APP_NATIVE_SIM_PH_GAIN_MV_PER_PH
 	int "Native-sim pH sensor gain (mV per pH)"

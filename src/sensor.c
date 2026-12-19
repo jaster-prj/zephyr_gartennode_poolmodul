@@ -35,6 +35,7 @@ int sensor_init(void)
 {
 	int err;
 
+#if defined(CONFIG_APP_ENABLE_PH_ORP_MEASUREMENTS)
 	err = ph_measurement_init();
 	if (err != 0) {
 		LOG_WRN("pH measurement initialization: %d", err);
@@ -44,6 +45,10 @@ int sensor_init(void)
 	if (err != 0) {
 		LOG_WRN("ORP measurement initialization: %d", err);
 	}
+#else
+	ARG_UNUSED(err);
+	LOG_INF("pH and ORP measurements disabled");
+#endif
 
 	/* Configure the sensor power GPIO if available */
 	if (gpio_is_ready_dt(&sensor_sw)) {
@@ -138,6 +143,7 @@ int sensor_enable(bool value)
 void sensor_func(void *d0, void *d1, void *d2) {
 
 	int temperr;
+	int log_count = 0;
 	(void)d0;
 	(void)d1;
 	(void)d2;
@@ -152,13 +158,20 @@ void sensor_func(void *d0, void *d1, void *d2) {
 	}
 
 	while (atomic_get(&sensor_loop)) {
+		if (log_count < 10) {
+			log_count++;
+		}
+		float temperature_value = 0.0f;
+
+#if defined(CONFIG_APP_ENABLE_PH_ORP_MEASUREMENTS)
 		float ph_value = 0.0f;
 		float orp_value = 0.0f;
-		float temperature_value = 0.0f;
 
 		if (ph_measurement_read() == 0) {
 			ph_value = ph_measurement_last_value();
-			LOG_INF("pH: %.2f", (double)ph_value);
+			if (log_count < 10) {
+				LOG_INF("pH: %.2f", (double)ph_value);
+			}
 #if defined(CONFIG_BOARD_NATIVE_SIM)
 			char state[16];
 			int32_t scaled = (int32_t)(ph_value * 100.0f);
@@ -174,7 +187,9 @@ void sensor_func(void *d0, void *d1, void *d2) {
 
 		if (orp_measurement_read() == 0) {
 			orp_value = orp_measurement_last_value();
-			LOG_INF("ORP: %.2f mV", (double)orp_value);
+			if (log_count < 10) {
+				LOG_INF("ORP: %.2f mV", (double)orp_value);
+			}
 #if defined(CONFIG_BOARD_NATIVE_SIM)
 			char state[20];
 			int32_t scaled = (int32_t)(orp_value * 100.0f);
@@ -188,10 +203,13 @@ void sensor_func(void *d0, void *d1, void *d2) {
 			}
 #endif
 		}
+#endif
 
 		if (temperr == 0 && temperature_measurement_read() == 0) {
 			temperature_value = temperature_measurement_last_value();
-			LOG_INF("Temperature: %.2f°C", (double)temperature_value);
+			if (log_count < 10) {
+				LOG_INF("Temperature: %.2f°C", (double)temperature_value);
+			}
 		}
 
 #if defined(CONFIG_BOARD_NATIVE_SIM)
