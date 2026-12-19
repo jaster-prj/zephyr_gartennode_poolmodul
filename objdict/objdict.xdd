@@ -13,7 +13,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xsi:type="ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.eds" fileCreator="" fileCreationDate="2019-09-18" fileCreationTime="15:52:00.0000000+02:00" fileModificationDate="2026-06-19" fileModificationTime="09:34:00.0000000+02:00" fileModifiedBy="" fileVersion="1" supportedLanguages="en">
+    <ProfileBody xsi:type="ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.eds" fileCreator="" fileCreationDate="2019-09-18" fileCreationTime="15:52:00.0000000+01:00" fileModificationDate="2026-12-19" fileModificationTime="08:37:40.1723950+01:00" fileModifiedBy="" fileVersion="1" supportedLanguages="en">
       <DeviceIdentity>
         <vendorName readOnly="true">Jaster Products</vendorName>
         <vendorID>0</vendorID>
@@ -1189,7 +1189,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0" />
+            <defaultValue value="2" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0001" access="readWrite">
             <label lang="en">mapped object 1</label>
@@ -1197,7 +1197,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0x00000000" />
+            <defaultValue value="0x21090020" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0002" access="readWrite">
             <label lang="en">mapped object 2</label>
@@ -1205,7 +1205,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0x00000000" />
+            <defaultValue value="0x21050010" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0003" access="readWrite">
             <label lang="en">mapped object 3</label>
@@ -1269,7 +1269,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0" />
+            <defaultValue value="3" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0101" access="readWrite">
             <label lang="en">mapped object 1</label>
@@ -1277,7 +1277,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0x00000000" />
+            <defaultValue value="0x21130010" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0102" access="readWrite">
             <label lang="en">mapped object 2</label>
@@ -1285,7 +1285,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0x00000000" />
+            <defaultValue value="0x21140010" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0103" access="readWrite">
             <label lang="en">mapped object 3</label>
@@ -1293,7 +1293,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0x00000000" />
+            <defaultValue value="0x21100010" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0104" access="readWrite">
             <label lang="en">mapped object 4</label>
@@ -1349,7 +1349,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0" />
+            <defaultValue value="1" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0201" access="readWrite">
             <label lang="en">mapped object 1</label>
@@ -1357,7 +1357,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="0x00000000" />
+            <defaultValue value="0x21170020" />
           </parameter>
           <parameter uniqueID="UID_PARAM_1a0202" access="readWrite">
             <label lang="en">mapped object 2</label>
@@ -1669,7 +1669,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="7" />
+            <defaultValue value="70" />
           </parameter>
           <parameter uniqueID="UID_PARAM_210602" access="readWrite">
             <label lang="en" />
@@ -1677,7 +1677,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="14" />
+            <defaultValue value="140" />
           </parameter>
           <parameter uniqueID="UID_PARAM_2107" access="readWrite">
             <label lang="en">PH kalib values</label>
@@ -1701,7 +1701,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="1650" />
+            <defaultValue value="2048" />
           </parameter>
           <parameter uniqueID="UID_PARAM_210702" access="readWrite">
             <label lang="en" />
@@ -1709,7 +1709,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="3300" />
+            <defaultValue value="3500" />
           </parameter>
           <parameter uniqueID="UID_PARAM_2108" access="readWrite">
             <label lang="en">PH samples</label>
@@ -1733,7 +1733,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="" />
+            <defaultValue value="0" />
           </parameter>
           <parameter uniqueID="UID_PARAM_2111" access="readWrite">
             <label lang="en">ORP offset</label>
@@ -1781,7 +1781,7 @@
             <denotation>
               <label lang="en" />
             </denotation>
-            <defaultValue value="" />
+            <defaultValue value="0" />
           </parameter>
           <parameter uniqueID="UID_PARAM_2117" access="read">
             <label lang="en">Temperature measurement</label>
@@ -1840,7 +1840,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xsi:type="ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.eds" fileCreator="" fileCreationDate="2019-09-18" fileCreationTime="15:52:00.0000000+02:00" fileModificationDate="2026-06-19" fileVersion="1" supportedLanguages="en">
+    <ProfileBody xsi:type="ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.eds" fileCreator="" fileCreationDate="2019-09-18" fileCreationTime="15:52:00.0000000+01:00" fileModificationDate="2026-12-19" fileVersion="1" supportedLanguages="en">
       <ApplicationLayers>
         <CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" dataType="0007" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" edseditor_extenstion_storagelocation="ROM" PDOmapping="no" uniqueIDRef="UID_PARAM_1000" />
@@ -2082,14 +2082,14 @@
             <CANopenSubObject subIndex="0002" name="" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210702" />
           </CANopenObject>
           <CANopenObject index="2108" name="PH samples" objectType="7" dataType="0005" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="EEPROM" PDOmapping="no" uniqueIDRef="UID_PARAM_2108" />
-          <CANopenObject index="2109" name="PH measurement" objectType="7" dataType="0008" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="no" uniqueIDRef="UID_PARAM_2109" />
+          <CANopenObject index="2109" name="PH measurement" objectType="7" dataType="0008" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="optional" uniqueIDRef="UID_PARAM_2109" />
           <CANopenObject index="2110" name="ORP raw" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="optional" uniqueIDRef="UID_PARAM_2110" />
           <CANopenObject index="2111" name="ORP offset" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="EEPROM" PDOmapping="no" uniqueIDRef="UID_PARAM_2111" />
           <CANopenObject index="2112" name="ORP samples" objectType="7" dataType="0005" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="EEPROM" PDOmapping="no" uniqueIDRef="UID_PARAM_2112" />
           <CANopenObject index="2113" name="ORP measurement" objectType="7" dataType="0003" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="optional" uniqueIDRef="UID_PARAM_2113" />
           <CANopenObject index="2114" name="ORP measurement comp" objectType="7" dataType="0003" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="optional" uniqueIDRef="UID_PARAM_2114" />
           <CANopenObject index="2115" name="Temperature raw" objectType="7" dataType="0003" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="optional" uniqueIDRef="UID_PARAM_2115" />
-          <CANopenObject index="2116" name="Temperature DS18B20 ID" objectType="7" dataType="001B" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="no" uniqueIDRef="UID_PARAM_2116" />
+          <CANopenObject index="2116" name="Temperature DS18B20 ID" objectType="7" dataType="001B" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="EEPROM" PDOmapping="no" uniqueIDRef="UID_PARAM_2116" />
           <CANopenObject index="2117" name="Temperature measurement" objectType="7" dataType="0008" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="optional" uniqueIDRef="UID_PARAM_2117" />
           <CANopenObject index="2118" name="Peristaltic pump enable" objectType="8" dataType="0001" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" PDOmapping="no" uniqueIDRef="UID_PARAM_2118" subNumber="3">
             <CANopenSubObject subIndex="0000" name="max sub-index" objectType="7" dataType="0005" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" PDOmapping="optional" uniqueIDRef="UID_PARAM_211800" />

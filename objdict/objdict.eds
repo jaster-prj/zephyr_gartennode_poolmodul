@@ -8,8 +8,8 @@ Description=
 CreationTime=3:52PM
 CreationDate=09-18-2019
 CreatedBy=
-ModificationTime=9:34AM
-ModificationDate=06-19-2026
+ModificationTime=8:37AM
+ModificationDate=12-19-2026
 ModifiedBy=
 
 [DeviceInfo]
@@ -1330,7 +1330,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=0
+DefaultValue=2
 PDOMapping=0
 
 [1A00sub1]
@@ -1339,7 +1339,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x21090020
 PDOMapping=0
 
 [1A00sub2]
@@ -1348,7 +1348,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x21050010
 PDOMapping=0
 
 [1A00sub3]
@@ -1417,7 +1417,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=0
+DefaultValue=3
 PDOMapping=0
 
 [1A01sub1]
@@ -1426,7 +1426,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x21130010
 PDOMapping=0
 
 [1A01sub2]
@@ -1435,7 +1435,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x21140010
 PDOMapping=0
 
 [1A01sub3]
@@ -1444,7 +1444,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x21100010
 PDOMapping=0
 
 [1A01sub4]
@@ -1504,7 +1504,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=0
+DefaultValue=1
 PDOMapping=0
 
 [1A02sub1]
@@ -1513,7 +1513,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x00000000
+DefaultValue=0x21170020
 PDOMapping=0
 
 [1A02sub2]
@@ -1868,7 +1868,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=7
+DefaultValue=70
 PDOMapping=0
 
 [2106sub2]
@@ -1877,7 +1877,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0005
 AccessType=rw
-DefaultValue=14
+DefaultValue=140
 PDOMapping=0
 
 [2107]
@@ -1901,7 +1901,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=rw
-DefaultValue=1650
+DefaultValue=2048
 PDOMapping=0
 
 [2107sub2]
@@ -1910,7 +1910,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=rw
-DefaultValue=3300
+DefaultValue=3500
 PDOMapping=0
 
 [2108]
@@ -1929,7 +1929,7 @@ ObjectType=0x7
 DataType=0x0008
 AccessType=rw
 DefaultValue=
-PDOMapping=0
+PDOMapping=1
 
 [2110]
 ParameterName=ORP raw
@@ -1937,7 +1937,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=ro
-DefaultValue=
+DefaultValue=0
 PDOMapping=1
 
 [2111]
@@ -2035,3 +2035,4 @@ DataType=0x0001
 AccessType=rw
 DefaultValue=0
 PDOMapping=1
+
